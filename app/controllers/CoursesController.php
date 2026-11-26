@@ -7,8 +7,7 @@ use App\Models\Course;
 use App\Models\Lookup;
 
 class CoursesController extends Controller {
-    public function index(): void
-    {
+    public function index(): void {
         $sort = $this->input($_GET, 'sort');
 
         if (!array_key_exists($sort, Course::SORTS)) {
@@ -31,9 +30,18 @@ class CoursesController extends Controller {
             'price_max' => $priceMax,
         ];
 
+        $allCourses = Course::all($filters, $sort);
+        $total = count($allCourses);
+        $perPage = 9;
+        $pages = max(1, (int) ceil($total / $perPage));
+        $page = min(max(1, (int) $this->input($_GET, 'page')), $pages);
+
         $this->view('courses/index', [
             'title' => 'Курсы — Fluent',
-            'courses' => Course::all($filters, $sort),
+            'courses' => array_slice($allCourses, ($page - 1) * $perPage, $perPage),
+            'total' => $total,
+            'page' => $page,
+            'pages' => $pages,
             'languages' => Lookup::languages(),
             'levels' => Lookup::levels(),
             'formats' => Lookup::formats(),

@@ -6,6 +6,9 @@
 /** @var array $filters */
 /** @var string $sort */
 /** @var array $sorts */
+/** @var int $total */
+/** @var int $page */
+/** @var int $pages */
 
 $hasFilters = $filters['q'] !== ''
     || $filters['language_id'] !== null
@@ -14,7 +17,8 @@ $hasFilters = $filters['q'] !== ''
     || $filters['price_min'] !== null
     || $filters['price_max'] !== null;
 
-$total = count($courses);
+$queryParams = $_GET;
+unset($queryParams['page']);
 ?>
 
 <section class="page-head">
@@ -193,6 +197,22 @@ $total = count($courses);
                             </div>
                         <?php endforeach; ?>
                     </div>
+
+                    <?php if ($pages > 1): ?>
+                        <nav class="mt-4" aria-label="Страницы каталога">
+                            <ul class="pagination justify-content-center flex-wrap mb-0">
+                                <?php for ($i = 1; $i <= $pages; $i++): ?>
+                                    <li class="page-item<?= $i === $page ? ' active' : '' ?>">
+                                        <a
+                                            class="page-link"
+                                            href="/courses?<?= e(http_build_query($queryParams + ['page' => $i])) ?>"
+                                            <?= $i === $page ? 'aria-current="page"' : '' ?>
+                                        ><?= $i ?></a>
+                                    </li>
+                                <?php endfor; ?>
+                            </ul>
+                        </nav>
+                    <?php endif; ?>
 
                 <?php endif; ?>
             </div>

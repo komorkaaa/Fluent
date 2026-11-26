@@ -648,6 +648,7 @@ a { text-underline-offset: 3px; }
 .status-progress { background: #fff3c4; color: #7a5b00; }
 .status-confirmed { background: var(--f-mint-soft); color: #0e7a5b; }
 .status-rejected { background: #ffe7ea; color: #9b1c2c; }
+.status-cancelled { background: #eceef2; color: #5b6478; }
 .status-done { background: #e8eaf1; color: #3a4560; }
 
 /* ----- Личный кабинет и таблицы ----------------------------------------- */

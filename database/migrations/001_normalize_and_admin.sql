@@ -1,8 +1,5 @@
 -- Миграция со старой схемы (courses.language/level/format и applications.status как текст)
 -- на новую: справочники languages/levels/formats/application_statuses.
--- Безопасно запускать повторно: если миграция уже применена, ничего не произойдёт.
---
---   docker compose exec -T postgres psql -U fluent -d fluent < database/migrations/001_normalize_and_admin.sql
 
 DO $$
 BEGIN

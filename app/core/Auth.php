@@ -27,10 +27,6 @@ class Auth {
         self::refresh();
     }
 
-    /**
-     * Сверяет сессию с базой: если пользователя заблокировали или удалили,
-     * он выходит сразу, а смена роли применяется без повторного входа.
-     */
     private static function refresh(): void {
         if (self::$refreshed || !isset($_SESSION['user'])) {
             return;
@@ -116,7 +112,6 @@ class Auth {
             && $_SESSION['user']['role'] === 'admin';
     }
 
-    /** Одноразовое сообщение для следующей страницы. */
     public static function flash(string $type, string $message): void {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();

@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Core\Database;
 
 class Course {
-    /** Варианты сортировки: ключ => подпись. */
     public const SORTS = [
         'date_desc' => 'Сначала новые',
         'date_asc' => 'Сначала старые',
@@ -42,10 +41,6 @@ class Course {
         INNER JOIN formats ON formats.id = courses.format_id
     ';
 
-    /**
-     * Каталог. Фильтры: q, language_id, level_id, format_id, price_min, price_max.
-     * Фильтрация и сортировка выполняются в SQL и работают совместно.
-     */
     public static function all(array $filters = [], string $sort = 'date_desc'): array {
         $conditions = [];
         $parameters = [];
@@ -105,7 +100,6 @@ class Course {
         return $statement->fetch() ?: null;
     }
 
-    /** Похожие курсы: сначала тот же язык, затем тот же уровень. */
     public static function similar(int $id, int $languageId, int $levelId, int $limit = 3): array {
         $statement = Database::connection()->prepare(
             self::SELECT . '

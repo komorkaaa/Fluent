@@ -31,6 +31,7 @@ $router->post('/logout', [AuthController::class, 'logout']);
 $router->get('/profile', [ProfileController::class, 'index']);
 $router->post('/profile', [ProfileController::class, 'update']);
 $router->get('/profile/applications/{id}', [ProfileController::class, 'application']);
+$router->post('/profile/applications/{id}/cancel', [ProfileController::class, 'cancel']);
 
 // ====== admin ======
 $router->get('/admin', [AdminDashboardController::class, 'index']);

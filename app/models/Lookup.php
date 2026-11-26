@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Core\Database;
 
-/** Справочники каталога: языки, уровни, форматы. */
 class Lookup {
     public static function languages(): array {
         return Database::connection()
@@ -24,7 +23,6 @@ class Lookup {
             ->fetchAll();
     }
 
-    /** Языки с количеством курсов (для главной). */
     public static function languageStats(): array {
         return Database::connection()->query(
             'SELECT languages.id, languages.name, COUNT(courses.id) AS courses_count
@@ -50,7 +48,6 @@ class Lookup {
         return (bool) $statement->fetchColumn();
     }
 
-    /** Возвращает id языка по названию, создавая запись при необходимости. */
     public static function languageIdByName(string $name): int {
         $database = Database::connection();
 

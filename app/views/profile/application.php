@@ -58,6 +58,18 @@
                     <div class="comment-box"><?= nl2br(e($application['comment'])) ?></div>
                 </div>
             <?php endif; ?>
+
+            <?php if ($application['status'] === 'Новая'): ?>
+                <form
+                    method="POST"
+                    action="/profile/applications/<?= (int) $application['id'] ?>/cancel"
+                    class="mt-4"
+                    onsubmit="return confirm('Отменить заявку?');"
+                >
+                    <?= csrf_field() ?>
+                    <button type="submit" class="btn btn-outline-danger">Отменить заявку</button>
+                </form>
+            <?php endif; ?>
         </div>
     </div>
 </section>

@@ -2,8 +2,7 @@
 
 namespace App\Core;
 
-class Router
-{
+class Router {
     private array $routes = [];
 
     public function get(string $path, callable|array $handler): void {
@@ -18,7 +17,6 @@ class Router
         $path = parse_url($uri, PHP_URL_PATH) ?: '/';
         $path = rawurldecode($path);
 
-        // /courses/ и /courses — один и тот же маршрут
         if ($path !== '/') {
             $path = rtrim($path, '/');
         }
@@ -42,7 +40,6 @@ class Router
     }
 
     private function matchRoute(string $route, string $path): ?array {
-        // {id} — только число; остальные параметры — любой сегмент пути
         $pattern = preg_replace_callback(
             '/\{([a-zA-Z_][a-zA-Z0-9_]*)\}/',
             static fn (array $m): string => $m[1] === 'id'

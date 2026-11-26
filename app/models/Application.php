@@ -6,6 +6,7 @@ use App\Core\Database;
 
 class Application {
     public const DEFAULT_STATUS = 'Новая';
+    public const CANCELLED_STATUS = 'Отменена';
 
     private const SELECT = '
         SELECT
@@ -92,7 +93,6 @@ class Application {
         return $statement->fetchAll();
     }
 
-    /** Заявка, принадлежащая конкретному пользователю (для личного кабинета). */
     public static function findForUser(int $id, int $userId): ?array {
         $statement = Database::connection()->prepare(
             self::SELECT . ' WHERE applications.id = :id AND applications.user_id = :user_id'
@@ -102,7 +102,6 @@ class Application {
         return $statement->fetch() ?: null;
     }
 
-    /** Список для админки. Фильтры: user_id, status_id, date_from, date_to. */
     public static function all(array $filters = []): array {
         $conditions = [];
         $parameters = [];
@@ -159,7 +158,6 @@ class Application {
             ->fetchColumn();
     }
 
-    /** Количество заявок по каждому статусу (для обзора в админке). */
     public static function countByStatus(): array {
         return Database::connection()->query(
             'SELECT application_statuses.id, application_statuses.name, COUNT(applications.id) AS total
@@ -168,6 +166,25 @@ class Application {
              GROUP BY application_statuses.id, application_statuses.name, application_statuses.sort_order
              ORDER BY application_statuses.sort_order ASC'
         )->fetchAll();
+    }
+
+    public static function cancelForUser(int $id, int $userId): bool {
+        $statement = Database::connection()->prepare(
+            'UPDATE applications
+             SET status_id = (SELECT id FROM application_statuses WHERE name = :cancelled)
+             WHERE id = :id
+               AND user_id = :user_id
+               AND status_id = (SELECT id FROM application_statuses WHERE name = :initial)'
+        );
+
+        $statement->execute([
+            'cancelled' => self::CANCELLED_STATUS,
+            'initial' => self::DEFAULT_STATUS,
+            'id' => $id,
+            'user_id' => $userId,
+        ]);
+
+        return $statement->rowCount() > 0;
     }
 
     public static function updateStatus(int $id, int $statusId): void {

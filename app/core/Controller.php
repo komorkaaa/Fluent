@@ -30,7 +30,6 @@ class Controller {
         Auth::flash($type, $message);
     }
 
-    /** Требует вход; возвращает данные текущего пользователя. */
     protected function requireAuth(): array {
         $user = Auth::user();
 
@@ -63,7 +62,6 @@ class Controller {
         }
     }
 
-    /** Строковое значение из $_GET/$_POST (массивы и мусор отбрасываются). */
     protected function input(array $source, string $key): string {
         $value = $source[$key] ?? '';
 

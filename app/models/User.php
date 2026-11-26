@@ -28,7 +28,6 @@ class User {
         return $statement->fetch() ?: null;
     }
 
-    /** Поиск по e-mail без учёта регистра. */
     public static function findByEmail(string $email): ?array {
         $statement = Database::connection()->prepare(
             self::SELECT . ' WHERE LOWER(users.email) = LOWER(:email)'

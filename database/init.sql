@@ -1,5 +1,4 @@
--- Fluent: схема и начальные данные (PostgreSQL 16)
--- Выполняется автоматически при первом запуске контейнера postgres.
+-- Схема и начальные данные
 
 CREATE TABLE roles (
     id   BIGSERIAL PRIMARY KEY,
@@ -100,7 +99,8 @@ INSERT INTO application_statuses (name, sort_order) VALUES
     ('В обработке', 2),
     ('Подтверждена', 3),
     ('Отклонена', 4),
-    ('Завершена', 5);
+    ('Завершена', 5),
+    ('Отменена', 6);
 
 INSERT INTO languages (name) VALUES
     ('Английский'), ('Немецкий'), ('Испанский'), ('Французский');

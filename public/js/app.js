@@ -1,7 +1,4 @@
-// Fluent — небольшие улучшения интерфейса. Вся важная логика и валидация — на сервере.
-
 document.addEventListener('DOMContentLoaded', () => {
-    // Подтверждение опасных действий: <form data-confirm="Текст вопроса">
     document.querySelectorAll('form[data-confirm]').forEach((form) => {
         form.addEventListener('submit', (event) => {
             if (!window.confirm(form.dataset.confirm)) {
@@ -10,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Совпадение паролей на форме регистрации (подсказка; проверка есть и на сервере)
     const password = document.getElementById('password');
     const confirmation = document.getElementById('password_confirmation');
 
@@ -27,7 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
         confirmation.addEventListener('input', check);
     }
 
-    // Показать/скрыть пароль: <button data-toggle-password="id_поля">
     document.querySelectorAll('[data-toggle-password]').forEach((button) => {
         button.addEventListener('click', () => {
             const input = document.getElementById(button.dataset.togglePassword);

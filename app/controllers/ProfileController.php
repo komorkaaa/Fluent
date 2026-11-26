@@ -88,6 +88,27 @@ class ProfileController extends Controller {
         ]);
     }
 
+    public function cancel(int $id): void {
+        $this->verifyCsrf();
+
+        $user = $this->requireAuth();
+
+        // Чужая или несуществующая заявка — 404
+        $application = Application::findForUser($id, (int) $user['id']);
+
+        if ($application === null) {
+            $this->abortNotFound('Заявка не найдена — Fluent');
+        }
+
+        if (Application::cancelForUser($id, (int) $user['id'])) {
+            $this->flash('success', 'Заявка №' . $id . ' отменена.');
+        } else {
+            $this->flash('danger', 'Отменить можно только заявку в статусе «Новая».');
+        }
+
+        $this->redirect('/profile/applications/' . $id);
+    }
+
     private function renderProfile(array $user, array $errors = [], array $old = []): void {
         $this->view('profile/index', [
             'title' => 'Личный кабинет — Fluent',

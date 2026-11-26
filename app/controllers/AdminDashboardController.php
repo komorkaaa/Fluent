@@ -6,10 +6,8 @@ use App\Models\Application;
 use App\Models\Course;
 use App\Models\User;
 
-class AdminDashboardController extends AdminController
-{
-    public function index(): void
-    {
+class AdminDashboardController extends AdminController {
+    public function index(): void {
         $this->requireAdmin();
 
         $this->view('admin/index', [
