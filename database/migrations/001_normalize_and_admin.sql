@@ -83,10 +83,8 @@ BEGIN
     END IF;
 END $$;
 
--- e-mail уникален без учёта регистра (упадёт, если уже есть дубли по регистру — их нужно слить вручную)
 CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_idx ON users (LOWER(email));
 
--- Администратор по умолчанию (если администраторов ещё нет): admin@fluent.local / Admin123!
 INSERT INTO users (role_id, name, email, password)
 SELECT (SELECT id FROM roles WHERE name = 'admin'),
        'Администратор',

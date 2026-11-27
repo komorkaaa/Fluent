@@ -20,10 +20,8 @@ CREATE TABLE users (
         FOREIGN KEY (role_id) REFERENCES roles (id) ON DELETE RESTRICT
 );
 
--- e-mail уникален без учёта регистра
 CREATE UNIQUE INDEX users_email_lower_idx ON users (LOWER(email));
 
--- Справочники каталога
 CREATE TABLE languages (
     id   BIGSERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE
@@ -111,7 +109,6 @@ INSERT INTO levels (name, sort_order) VALUES
 INSERT INTO formats (name) VALUES ('Онлайн'), ('Очно');
 
 -- Администратор по умолчанию: admin@fluent.local / Admin123!
--- ОБЯЗАТЕЛЬНО смените пароль перед публикацией на сервере.
 INSERT INTO users (role_id, name, email, password)
 VALUES (
     (SELECT id FROM roles WHERE name = 'admin'),

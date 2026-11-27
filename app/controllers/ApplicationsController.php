@@ -62,13 +62,13 @@ class ApplicationsController extends Controller {
 
         if ($phone === '') {
             $errors[] = 'Введите номер телефона.';
-        } elseif (mb_strlen($phone) > 50 || !preg_match('/^[0-9+()\-\s.]+$/', $phone)) {
-            $errors[] = 'Введите корректный номер телефона.';
         } else {
-            $digits = preg_replace('/\D+/', '', $phone);
+            $normalizedPhone = $this->normalizePhone($phone);
 
-            if (strlen($digits) < 10 || strlen($digits) > 15) {
-                $errors[] = 'Введите корректный номер телефона.';
+            if ($normalizedPhone === null) {
+                $errors[] = 'Введите корректный номер телефона в формате +7 (900) 000-00-00.';
+            } else {
+                $phone = $normalizedPhone;
             }
         }
 
@@ -109,7 +109,6 @@ class ApplicationsController extends Controller {
             'course_name' => $course['name'],
         ];
 
-        // Post/Redirect/Get: повторная отправка при обновлении страницы невозможна
         $this->redirect('/applications/success');
     }
 
@@ -128,5 +127,29 @@ class ApplicationsController extends Controller {
             'result' => $result,
             'user' => Auth::user(),
         ]);
+    }
+
+    private function normalizePhone(string $phone): ?string {
+        if (mb_strlen($phone) > 30 || !preg_match('/^[0-9+()\-\s]+$/', $phone)) {
+            return null;
+        }
+
+        $digits = preg_replace('/\D+/', '', $phone);
+
+        if (strlen($digits) === 11 && $digits[0] === '8') {
+            $digits = '7' . substr($digits, 1);
+        }
+
+        if (!preg_match('/^7[3489]\d{9}$/', $digits)) {
+            return null;
+        }
+
+        return sprintf(
+            '+7 (%s) %s-%s-%s',
+            substr($digits, 1, 3),
+            substr($digits, 4, 3),
+            substr($digits, 7, 2),
+            substr($digits, 9, 2)
+        );
     }
 }
